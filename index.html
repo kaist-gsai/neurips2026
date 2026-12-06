@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAIST AI at NeurIPS 2026</title>
+<meta name="description" content="Meet KAIST AI presenters at NeurIPS 2026 in Sydney, Atlanta and Paris. See when and where they present their talks and posters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaist-gsai.github.io/neurips2026/">
+<meta property="og:title" content="KAIST AI at NeurIPS 2026">
+<meta property="og:description" content="Meet KAIST AI presenters at NeurIPS 2026 in Sydney, Atlanta and Paris.">
+<meta property="og:image" content="https://kaist-gsai.github.io/neurips2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KAIST AI at NeurIPS 2026: meet our presenters in Sydney, Atlanta and Paris, Dec 8–11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as the EMNLP 2026 page: KAIST blue as ink, amber marks orals. One timed agenda per venue. */
+:root {
+  --bg: #F3F5F9;
+  --surface: #FFFFFF;
+  --ink: #0E1B33;
+  --muted: #56637B;
+  --line: #D8DEEA;
+  --accent: #1450A8;
+  --accent-soft: #E3ECFA;
+  --oral: #A84F06;
+  --oral-soft: #FCEBDC;
+  --job: #0F6B4F;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1120; --surface: #111A2C; --ink: #E5EBF6; --muted: #95A2BA; --line: #233150;
+    --accent: #84AEF2; --accent-soft: #1A2A4A; --oral: #F2A65E; --oral-soft: #3A2614; --job: #6FD3AE; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+
+/* Header */
+header { display: grid; gap: 18px; }
+.masthead .rest { display: inline-block; white-space: nowrap; }
+.masthead .logo { display: inline; width: 4.29em; height: .7em; vertical-align: 0; margin-right: .22em; }
+.logo .lg-a { fill: #004C98; }
+@media (prefers-color-scheme: dark) { .logo .lg-a { fill: #7FAAF0; } }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: .98; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.lead { font-size: 17px; color: var(--muted); margin: 0; }
+.note { width: fit-content; max-width: 100%; margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-size: 15px; }
+.note strong { color: var(--accent); }
+
+/* Venue tabs + search */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg a {
+  font-size: 14px; padding: 7px 14px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg a span { font-family: var(--font-mono); font-size: 12px; opacity: .7; margin-left: 4px; }
+.controls input {
+  flex: 1 1 220px; font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 0;
+}
+
+/* Venue sections */
+.venues { display: grid; gap: 48px; }
+.venue-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -.01em; margin: 0; }
+.venue-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Agenda */
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+.day h3 { margin: 0; padding: 12px 16px; font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.day h3 span { color: var(--muted); }
+.slot { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.slot:last-child { border-bottom: 0; }
+.slot time { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.slot time small { display: block; color: var(--muted); font-size: 12px; }
+.slot-name { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
+.slot-name.oral { color: var(--oral); }
+.slot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; min-width: 0; }
+.slot li { min-width: 0; }
+.title { font-weight: 600; line-height: 1.35; }
+.title a { color: var(--ink); text-decoration: none; }
+.title a:hover { color: var(--accent); text-decoration: underline; }
+.who { font-size: 13.5px; color: var(--muted); }
+.open-to { font-size: 12.5px; color: var(--job); }
+.open-to b { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin-right: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 13px; font-weight: 500; }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links a::after { content: " ↗"; font-size: 10px; }
+.empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 520px) {
+  .wrap { padding-block: 32px 48px; gap: 32px; }
+  .slot { grid-template-columns: 72px 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">NeurIPS 2026 · Sydney · Atlanta · Paris · Dec 8–11</div>
+    <h1 class="masthead"><svg class="logo" viewBox="0 0 188.2 30.7" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logo-t"><title id="logo-t">KAIST AI</title><g><g><rect x="63.4" y="0.2" class="lg-a" width="8" height="30.2"/><polygon class="lg-a" points="106.3,0.2 106.3,6.5 116.4,6.5 116.4,30.4 124.4,30.4 124.4,6.5 134.5,6.5 134.5,0.2 "/><path class="lg-a" d="M95.1,12.1h-6.7c-1.8,0-3.2-0.7-3.2-2.8c0-2.1,1.4-2.8,3.2-2.8h14.4V0.2H87.4C81.7,0.2,77,3.5,77,9.3 s4.7,9.1,10.4,9.1h6.9c1.8,0,3.2,0.7,3.2,2.8c0,2.1-1.4,2.8-3.2,2.8H78.2v6.3h16.9c5.7,0,10.4-3.3,10.4-9.1 C105.5,15.5,100.8,12.1,95.1,12.1"/><polygon class="lg-a" points="38.9,0.2 27.6,27.4 16.8,15.3 30.3,0.2 21.1,0.2 8.3,14.5 8.3,0.2 0.3,0.2 0.3,30.4 8.3,30.4 8.3,16 21.1,30.4 34.5,30.4 43.7,7.6 50.4,24.3 39.7,24.3 42.3,30.4 61,30.4 48.4,0.2 "/><rect x="179.9" y="0.3" class="lg-a" width="8" height="30.2"/><polygon class="lg-a" points="155.8,0.3 165.3,0.3 177.9,30.5 159.2,30.5 156.6,24.5 167.2,24.5 160.6,7.7 151.4,30.5 143.2,30.5 "/></g></g></svg><span class="rest">at NeurIPS&nbsp;2026</span></h1>
+    <p class="lead">Our presenters will be at the conference and would love to connect.<br>Pick your venue, check the schedule, stop by, and say hello.</p>
+    <p class="note"><strong>KAIST AI has more papers at NeurIPS 2026 than are listed here.</strong><br>These are from presenters who want to engage more with folks at NeurIPS.</p>
+  </header>
+
+  <div class="controls">
+    <nav class="seg" aria-label="Venue" id="tabs"></nav>
+    <input id="q" type="search" placeholder="Search titles or presenters…" aria-label="Search">
+  </div>
+
+  <main class="venues" id="venues"></main>
+
+  <footer>This is not a complete list of KAIST AI papers at NeurIPS 2026. Times are local to each venue. Sessions may change, so check the official NeurIPS schedule before heading over.</footer>
+</div>
+
+<script src="entries.js"></script>
+<script>
+const VENUES = [
+  { key: "sydney",  name: "Sydney",  match: /sydney/i,  dates: "Dec 8–10", tz: "Sydney time (AEDT)", note: "Main venue" },
+  { key: "atlanta", name: "Atlanta", match: /atlanta/i, dates: "Dec 9–10", tz: "Atlanta time (EST)" },
+  { key: "paris",   name: "Paris",   match: /paris/i,   dates: "Dec 9–11", tz: "Paris time (CET)" },
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Session labels come straight from the form, e.g. "Wed 9 · 4:30–7:30 PM · Poster Session 2".
+// Anything else is a free-text "Other" answer and is listed under "Other times".
+function parseSession(label) {
+  const m = /^(\w{3}) (\d{1,2}) · (\d{1,2}):(\d{2})(?: ?([AP]M))?–(\d{1,2}:\d{2}) ?([AP]M) · (.+)$/.exec(label || "");
+  if (!m) return null;
+  const [, dow, day, h, min, startMer, end, endMer, name] = m;
+  const mer = startMer || endMer;
+  const h24 = (+h % 12) + (mer === "PM" ? 12 : 0);
+  return {
+    dow, day: +day, name,
+    sort: +day * 10000 + h24 * 100 + +min,
+    start: `${h}:${min}${startMer ? " " + startMer : ""}`,
+    end: `${end} ${endMer}`,
+    oral: /oral/i.test(name),
+  };
+}
+
+// Label pasted links by their site. A PDF is the paper; the first unrecognized link is the
+// project page and any further ones are shown by their site name (e.g. a news article).
+const LINK_TYPES = [
+  // [site (matches the host or any subdomain), optional path prefix, label]
+  ["arxiv.org", "", "arXiv"],
+  ["openreview.net", "", "OpenReview"],
+  ["github.com", "", "Code"],
+  ["gitlab.com", "", "Code"],
+  ["huggingface.co", "/datasets", "Dataset"],
+  ["huggingface.co", "", "Hugging Face"],
+  ["x.com", "", "X post"],
+  ["twitter.com", "", "X post"],
+  ["linkedin.com", "", "LinkedIn"],
+  ["lnkd.in", "", "LinkedIn"],
+];
+function labelLinks(urls) {
+  let sawProject = false;
+  return urls.flatMap(u => {
+    let url;
+    try { url = new URL(u); } catch { return []; }
+    if (!/^https?:$/.test(url.protocol)) return [];
+    const host = url.hostname.toLowerCase();
+    const t = LINK_TYPES.find(([site, path]) =>
+      (host === site || host.endsWith("." + site)) && url.pathname.startsWith(path));
+    let label;
+    if (t) label = t[2];
+    else if (/\.pdf$/i.test(url.pathname)) label = "Paper (PDF)";
+    else if (!sawProject) { label = "Project page"; sawProject = true; }
+    else label = host.replace(/^www\./, "");
+    return [{ url: url.href, label }];
+  });
+}
+
+ENTRIES.forEach(e => {
+  e.venue = VENUES.find(v => v.match.test(e.location));
+  e.sess = parseSession(e.session);
+  e.links = labelLinks(e.links || []);
+  const main = ["arXiv", "OpenReview", "Paper (PDF)", "Project page"].map(k => e.links.find(l => l.label === k)).find(Boolean);
+  e.href = main ? main.url : "";
+});
+
+function entryHTML(e) {
+  const title = e.href ? `<a href="${esc(e.href)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title);
+  const links = e.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+  return `<li><div class="title">${title}</div><div class="who">${esc(e.presenter)}</div>${e.job && e.job.length ? `<div class="open-to"><b>Open to</b>${e.job.map(esc).join(" · ")}</div>` : ""}${links ? `<div class="links">${links}</div>` : ""}</li>`;
+}
+
+function venueHTML(v, list) {
+  const timed = list.filter(e => e.sess).sort((a, b) => a.sess.sort - b.sess.sort);
+  const other = list.filter(e => !e.sess);
+
+  // day -> slot (same time + session name) -> entries
+  const days = new Map();
+  timed.forEach(e => {
+    const s = e.sess;
+    if (!days.has(s.day)) days.set(s.day, { label: `${s.dow} Dec ${s.day}`, slots: new Map() });
+    const slots = days.get(s.day).slots;
+    const key = s.sort + "|" + s.name;
+    if (!slots.has(key)) slots.set(key, { s, items: [] });
+    slots.get(key).items.push(e);
+  });
+
+  const slotHTML = ({ s, items }) => `<div class="slot"><time>${esc(s.start)}<small>–${esc(s.end)}</small></time><div>
+      <div class="slot-name${s.oral ? " oral" : ""}">${esc(s.name)}</div><ul>${items.map(entryHTML).join("")}</ul></div></div>`;
+
+  let cards = [...days.values()].map(d => {
+    const n = [...d.slots.values()].reduce((a, x) => a + x.items.length, 0);
+    return `<div class="day"><h3>${esc(d.label)}<span>${n} paper${n > 1 ? "s" : ""}</span></h3>${[...d.slots.values()].map(slotHTML).join("")}</div>`;
+  }).join("");
+  if (other.length) {
+    cards += `<div class="day"><h3>Other times<span>${other.length}</span></h3>` +
+      other.map(e => `<div class="slot"><time>${esc(e.session || "TBA")}</time><ul>${entryHTML(e)}</ul></div>`).join("") + `</div>`;
+  }
+
+  return `<section aria-labelledby="h-${v.key}">
+    <div class="venue-head"><h2 id="h-${v.key}">${esc(v.name)}</h2>
+      <p>${[v.note, v.dates, v.tz, `${list.length} paper${list.length === 1 ? "" : "s"}`].filter(Boolean).map(esc).join(" · ")}</p></div>
+    ${list.length ? `<div class="days">${cards}</div>` : `<div class="empty">No papers ${state.q ? "match your search" : "listed"} for ${esc(v.name)} yet.</div>`}
+  </section>`;
+}
+
+const state = { venue: "all", q: "" };
+
+function render() {
+  const q = state.q.toLowerCase();
+  const shown = ENTRIES.filter(e => e.venue && (!q || (e.title + " " + e.presenter).toLowerCase().includes(q)));
+  const counts = v => ENTRIES.filter(e => e.venue === v).length;
+
+  document.getElementById("tabs").innerHTML = [{ key: "all", name: "All venues", n: ENTRIES.filter(e => e.venue).length },
+    ...VENUES.map(v => ({ key: v.key, name: v.name, n: counts(v) }))]
+    .map(t => `<a href="#${t.key}"${state.venue === t.key ? ' aria-current="page"' : ""}>${esc(t.name)}<span>${t.n}</span></a>`).join("");
+
+  const venues = state.venue === "all" ? VENUES : VENUES.filter(v => v.key === state.venue);
+  document.getElementById("venues").innerHTML = venues.map(v => venueHTML(v, shown.filter(e => e.venue === v))).join("");
+}
+
+function fromHash() {
+  const h = location.hash.slice(1).toLowerCase();
+  state.venue = VENUES.some(v => v.key === h) ? h : "all";
+  render();
+}
+window.addEventListener("hashchange", fromHash);
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+fromHash();
+</script>
+</body>
+</html>
