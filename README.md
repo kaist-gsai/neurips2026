@@ -16,13 +16,14 @@ Live at **https://kaist-gsai.github.io/neurips2026/** (GitHub Pages, `main` bran
 
 ## Updating the page with new responses
 
-1. In the responses Sheet: **File → Download → Comma-separated values (.csv)**.
-2. Run:
+1. **Fix problems in the responses Sheet itself**, so the fixes survive the next download: typos in titles, two papers in one response (split into two rows), vague sessions.
+2. Download it: **File → Download → Comma-separated values (.csv)**. Keep it in `data/`, which git ignores: the responses contain email addresses and this repo is public.
+3. Run:
    ```sh
-   python3 scripts/build_entries.py ~/Downloads/<file>.csv
+   python3 scripts/build_entries.py data/<file>.csv
    ```
-   This publishes only names, titles, locations, sessions, links and job interests. It skips responses without consent and never writes emails.
-3. Open `index.html` in a browser to check, then commit and push `entries.js`.
+   This publishes only names, titles, locations, sessions, links and job interests. It skips responses without consent and never writes emails. A paper with several sessions (e.g. an oral and a poster) appears in each.
+4. Open `index.html` in a browser to check, then commit and push `entries.js`. GitHub Pages updates within a minute or two.
 
 ## Changing the form
 

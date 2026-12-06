@@ -136,9 +136,10 @@ function createForm() {
   // ---------- One page per location: pick the session ----------
   const locationPages = LOCATIONS.map(loc => {
     const page = form.addPageBreakItem().setTitle(loc.name.split(',')[0]);
-    form.addMultipleChoiceItem()
+    form.addCheckboxItem()
       .setTitle(`Your session (${loc.name.split(',')[0]})`)
-      .setHelpText('Local time at the venue. If yours is not listed, pick "Other" and type the day and time.')
+      .setHelpText('Local time at the venue. Tick every session you present at (e.g. an oral and a poster). ' +
+        'If one is not listed, use "Other" and type the day and time.')
       .setChoiceValues(loc.sessions)
       .showOtherOption(true)
       .setRequired(true);

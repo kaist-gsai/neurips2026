@@ -145,6 +145,10 @@ const VENUES = [
   { key: "paris",   name: "Paris",   match: /paris/i,   dates: "Dec 9–11", tz: "Paris time (CET)" },
 ];
 
+// A paper presented at several sessions has one entry per session; count it once.
+const nPapers = list => new Set(list.map(e => e.title.toLowerCase())).size;
+const papersLabel = n => `${n} paper${n === 1 ? "" : "s"}`;
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Session labels come straight from the form, e.g. "Wed 9 · 4:30–7:30 PM · Poster Session 2".
@@ -230,8 +234,8 @@ function venueHTML(v, list) {
       <div class="slot-name${s.oral ? " oral" : ""}">${esc(s.name)}</div><ul>${items.map(entryHTML).join("")}</ul></div></div>`;
 
   let cards = [...days.values()].map(d => {
-    const n = [...d.slots.values()].reduce((a, x) => a + x.items.length, 0);
-    return `<div class="day"><h3>${esc(d.label)}<span>${n} paper${n > 1 ? "s" : ""}</span></h3>${[...d.slots.values()].map(slotHTML).join("")}</div>`;
+    const n = nPapers([...d.slots.values()].flatMap(x => x.items));
+    return `<div class="day"><h3>${esc(d.label)}<span>${papersLabel(n)}</span></h3>${[...d.slots.values()].map(slotHTML).join("")}</div>`;
   }).join("");
   if (other.length) {
     cards += `<div class="day"><h3>Other times<span>${other.length}</span></h3>` +
@@ -240,7 +244,7 @@ function venueHTML(v, list) {
 
   return `<section aria-labelledby="h-${v.key}">
     <div class="venue-head"><h2 id="h-${v.key}">${esc(v.name)}</h2>
-      <p>${[v.note, v.dates, v.tz, `${list.length} paper${list.length === 1 ? "" : "s"}`].filter(Boolean).map(esc).join(" · ")}</p></div>
+      <p>${[v.note, v.dates, v.tz, papersLabel(nPapers(list))].filter(Boolean).map(esc).join(" · ")}</p></div>
     ${list.length ? `<div class="days">${cards}</div>` : `<div class="empty">No papers ${state.q ? "match your search" : "listed"} for ${esc(v.name)} yet.</div>`}
   </section>`;
 }
@@ -250,9 +254,9 @@ const state = { venue: "all", q: "" };
 function render() {
   const q = state.q.toLowerCase();
   const shown = ENTRIES.filter(e => e.venue && (!q || (e.title + " " + e.presenter).toLowerCase().includes(q)));
-  const counts = v => ENTRIES.filter(e => e.venue === v).length;
+  const counts = v => nPapers(ENTRIES.filter(e => e.venue === v));
 
-  document.getElementById("tabs").innerHTML = [{ key: "all", name: "All venues", n: ENTRIES.filter(e => e.venue).length },
+  document.getElementById("tabs").innerHTML = [{ key: "all", name: "All venues", n: nPapers(ENTRIES.filter(e => e.venue)) },
     ...VENUES.map(v => ({ key: v.key, name: v.name, n: counts(v) }))]
     .map(t => `<a href="#${t.key}"${state.venue === t.key ? ' aria-current="page"' : ""}>${esc(t.name)}<span>${t.n}</span></a>`).join("");
 
