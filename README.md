@@ -1,0 +1,39 @@
+# KAIST AI at NeurIPS 2026
+
+A page for meeting KAIST AI presenters at NeurIPS 2026 (Sydney, Atlanta and Paris), filled in from a Google Form.
+
+Live at **https://kaist-gsai.github.io/neurips2026/** (GitHub Pages, `main` branch, root folder).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page: venue tabs, a day-by-day schedule per venue, search. |
+| `entries.js` | The paper data. Generated from the form responses; don't edit by hand. |
+| `og.png` | Link-preview image (1200×630). |
+| `form/create_form.gs` | Google Apps Script that creates the presenter form and its responses Sheet. |
+| `scripts/build_entries.py` | Turns the responses Sheet (CSV) into `entries.js`. |
+
+## Updating the page with new responses
+
+1. In the responses Sheet: **File → Download → Comma-separated values (.csv)**.
+2. Run:
+   ```sh
+   python3 scripts/build_entries.py ~/Downloads/<file>.csv
+   ```
+   This publishes only names, titles, locations, sessions, links and job interests. It skips responses without consent and never writes emails.
+3. Open `index.html` in a browser to check, then commit and push `entries.js`.
+
+## Changing the form
+
+The session lists, questions and wording live at the top of `form/create_form.gs`.
+
+1. Paste the updated file into the same Apps Script project (script.google.com) and run `createForm`.
+2. It rebuilds the form in place, so the form link stays the same, and links a fresh responses Sheet. The log prints the new Sheet's link and the old one, which you can delete.
+3. It refuses to rebuild once the form has responses. Delete test responses first (form → Responses → ⋮ → Delete all responses). Once real responses exist, make small edits by hand in the form editor instead.
+
+## Notes
+
+- **Session times are local to each venue.** The venue calendars on neurips.cc show every time in Sydney time, even when set to "conference local time". The Atlanta (Sydney − 16 h) and Paris (Sydney − 10 h) times in the form were converted from those.
+- **Links are labelled from their URLs** in `index.html` (`LINK_TYPES`): arXiv, OpenReview, Code (GitHub/GitLab), Dataset, Hugging Face, X post, LinkedIn. A `.pdf` link is labelled "Paper (PDF)". The first unrecognized link is the project page; any others show their site name.
+- **Answers typed into the form's "Other" box** appear under "Other times" on that venue's tab.
