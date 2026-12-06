@@ -86,5 +86,75 @@ const ENTRIES = [
    "Postdoc positions"
   ],
   "session": "Wed 9 · 10:00 AM–1:00 PM · Poster Session 3"
+ },
+ {
+  "presenter": "kiyoung seong",
+  "title": "Developing crystal structure prediction algorithm with agent-guided search",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2606.22866"
+  ],
+  "job": [],
+  "session": "Sat 12 4:10~4:20 pm spotlight presentations"
+ },
+ {
+  "presenter": "Nayoung Kim, Honghui Kim, Sihyun Yu, Minkyu Kim, Seongsu Kim, Sungsoo Ahn",
+  "title": "AtomMOF: All-Atom Flow Matching for MOF-Adsorbate Structure Prediction",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2602.07351",
+   "https://github.com/nayoung10/AtomMOF"
+  ],
+  "job": [],
+  "session": "Tue 8 · 5:00–8:00 PM · Poster Session 2"
+ },
+ {
+  "presenter": "Changmin Kang, Jihun Yun, Baekrok Shin, Yeseul Cho, Chulhee Yun",
+  "title": "Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2602.06385",
+   "https://openreview.net/forum?id=ZKrEQSZqnM"
+  ],
+  "job": [
+   "Internships"
+  ],
+  "session": "Thu 10 · 10:00 AM–1:00 PM · Poster Session 5"
+ },
+ {
+  "presenter": "Jeongjun Lee",
+  "title": "Generative Active Learning via Bayesian Acquisition for Improving the Efficiency of Synthetic Data",
+  "location": "Sydney, Australia (main venue)",
+  "links": [],
+  "job": [
+   "Internships",
+   "Full-time industry roles"
+  ],
+  "session": "Thu 10 · 10:00 AM–1:00 PM · Poster Session 5"
+ },
+ {
+  "presenter": "Hyosoon Jang",
+  "title": "A Systematic evaluation of co-folding model representations for small-molecule learning",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://github.com/hsjang0/boltz-as-FM"
+  ],
+  "job": [
+   "Internships"
+  ],
+  "session": "Wed 9 · 5:00–8:00 PM · Poster Session 4"
+ },
+ {
+  "presenter": "Yunhui Jang",
+  "title": "MEMIG: Self-evolving Memory Construction for Antibody Optimization",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2610.41245"
+  ],
+  "job": [
+   "Full-time industry roles",
+   "Faculty positions"
+  ],
+  "session": "AgenticLS workshop"
  }
 ];

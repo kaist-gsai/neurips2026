@@ -92,6 +92,7 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter
 .day h3 span { color: var(--muted); }
 .slot { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .slot:last-child { border-bottom: 0; }
+.slot.other { grid-template-columns: minmax(0, 1fr); }
 .slot time { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .slot time small { display: block; color: var(--muted); font-size: 12px; }
 .slot-name { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
@@ -239,7 +240,7 @@ function venueHTML(v, list) {
   }).join("");
   if (other.length) {
     cards += `<div class="day"><h3>Other times<span>${other.length}</span></h3>` +
-      other.map(e => `<div class="slot"><time>${esc(e.session || "TBA")}</time><ul>${entryHTML(e)}</ul></div>`).join("") + `</div>`;
+      other.map(e => `<div class="slot other"><div><div class="slot-name">${esc(e.session || "Time to be announced")}</div><ul>${entryHTML(e)}</ul></div></div>`).join("") + `</div>`;
   }
 
   return `<section aria-labelledby="h-${v.key}">
