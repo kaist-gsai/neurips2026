@@ -88,8 +88,8 @@ const ENTRIES = [
   "session": "Wed 9 · 10:00 AM–1:00 PM · Poster Session 3"
  },
  {
-  "presenter": "kiyoung seong",
-  "title": "Developing crystal structure prediction algorithm with agent-guided search",
+  "presenter": "Kiyoung Seong",
+  "title": "Developing Crystal Structure Prediction Algorithm with Agent-guided Search",
   "location": "Sydney, Australia (main venue)",
   "links": [
    "https://arxiv.org/abs/2606.22866"
@@ -134,7 +134,7 @@ const ENTRIES = [
  },
  {
   "presenter": "Hyosoon Jang",
-  "title": "A Systematic evaluation of co-folding model representations for small-molecule learning",
+  "title": "A Systematic Evaluation of Co-folding Model Representations for Small-molecule Learning",
   "location": "Sydney, Australia (main venue)",
   "links": [
    "https://github.com/hsjang0/boltz-as-FM"

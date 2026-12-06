@@ -27,6 +27,70 @@ def extract_links(text):
     return list(dict.fromkeys(out))
 
 
+# ---------- Text clean-up, so entries look consistent whatever people typed ----------
+
+# Words kept lowercase inside a title (articles, conjunctions, prepositions).
+SMALL_WORDS = set("""a an the and but or nor for so yet as at by in of off on per to up via vs
+    vs. with from into onto over under upon than versus""".split())
+# Restored when a whole title was typed in one case, since then the original is unknowable.
+ACRONYMS = {w.lower(): w for w in """AI LLM LLMs VLM VLMs MLLM MLLMs RL RLHF NLP CV GNN GNNs MLP RAG MoE
+    ViT ViTs GAN GANs VAE CNN RNN SGD KG QA OOD LoRA PEFT MOF MOFs DNA RNA GPT BERT 2D 3D 4D""".split()}
+# A plain lowercase word: letters, optionally an apostrophe part and hyphenated parts ("co-folding").
+LOWER_WORD = re.compile(r"[a-z]+(?:['’][a-z]+)?(?:-[a-z0-9]+)*")
+
+
+def _cap_first(word):
+    return word[:1].upper() + word[1:]
+
+
+def _single_case(text):
+    letters = [c for c in text if c.isalpha() and c.isascii()]
+    return bool(letters) and (all(c.islower() for c in letters) or all(c.isupper() for c in letters))
+
+
+def normalize_title(title):
+    """Title case, changing only what is safe: lowercase words gain a capital (short words
+    excepted), words with inner capitals or digits are left alone, in a hyphenated word only the
+    first part is capitalized, and common ML acronyms typed in lowercase are restored. A title
+    typed all in one case is lowercased first."""
+    title = re.sub(r"\s+", " ", title).strip(" \"'“”‘’").rstrip(".").strip()
+    one_case = _single_case(title)
+    if one_case:
+        title = title.lower()
+    out, start = [], True  # start: first word of the title or of a subtitle
+    for token in title.split(" "):
+        m = re.match(r"^([(\[“\"']*)(.*?)([)\]”\"',;:?!.]*)$", token)
+        pre, word, post = m.groups()
+        bare = word.lower()
+        if LOWER_WORD.fullmatch(word):
+            segs = [ACRONYMS.get(x, x) for x in word.split("-")]  # "llms" -> "LLMs", "gpt-4" -> "GPT-4"
+            if segs[0] not in ACRONYMS.values() and (start or bare not in SMALL_WORDS):
+                segs[0] = _cap_first(segs[0])
+            word = "-".join(segs)
+        elif not start and bare in SMALL_WORDS and word == _cap_first(bare):
+            word = bare  # "Learning To Rank" -> "Learning to Rank"
+        out.append(pre + word + post)
+        start = post.endswith((":", "?", "!")) or word in ("—", "–", "-")
+    return " ".join(out)
+
+
+def normalize_name(name):
+    """Capitalize name parts typed all-lowercase or all-caps ("kiyoung seong", "SEONG");
+    leave mixed-case parts ("McDonald") and non-Latin names as typed."""
+    parts = []
+    for token in name.split():
+        if _single_case(token) and token.isascii():
+            token = re.sub(r"[A-Za-z]+", lambda m: _cap_first(m.group().lower()), token)
+        parts.append(token)
+    return " ".join(parts)
+
+
+def normalize_names(text):
+    """Presenter list as "A, B, C", whether people used commas, "and", "&" or ";"."""
+    names = re.split(r"\s*(?:,|;|&|\band\b)\s*", text.strip(), flags=re.I)
+    return ", ".join(normalize_name(n) for n in names if n.strip())
+
+
 # A session label as the form lists it, e.g. "Wed 9 · 4:30–7:30 PM · Poster Session 2".
 LABEL_START = r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} · "
 
@@ -66,13 +130,12 @@ def main(path):
         if not col(row, "Consent"):
             skipped += 1
             continue
-        # Titles are compared and shown without stray surrounding quotes.
-        title = re.sub(r"\s+", " ", col(row, "Paper title")).strip(" \"'“”‘’")
+        title = normalize_title(col(row, "Paper title"))
         if not title:
             skipped += 1
             continue
         base = {
-            "presenter": col(row, "Presenter name"),
+            "presenter": normalize_names(col(row, "Presenter name")),
             "title": title,
             "location": col(row, "NeurIPS location"),
             "links": extract_links(col(row, "Links")),

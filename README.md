@@ -37,4 +37,5 @@ The session lists, questions and wording live at the top of `form/create_form.gs
 
 - **Session times are local to each venue.** The venue calendars on neurips.cc show every time in Sydney time, even when set to "conference local time". The Atlanta (Sydney − 16 h) and Paris (Sydney − 10 h) times in the form were converted from those.
 - **Links are labelled from their URLs** in `index.html` (`LINK_TYPES`): arXiv, OpenReview, Code (GitHub/GitLab), Dataset, Hugging Face, X post, LinkedIn. A `.pdf` link is labelled "Paper (PDF)". The first unrecognized link is the project page; any others show their site name.
+- **Names and titles are tidied by `build_entries.py`** so entries look consistent: names typed all-lowercase or all-caps are capitalized, and titles are put in title case without touching words that already have capitals or digits (`LoRA`, `word2vec`). A title typed all in one case gets common ML acronyms back (`llms` → `LLMs`; list in `ACRONYMS`). Anything the rules get wrong is best fixed in the Sheet.
 - **Answers typed into the form's "Other" box** appear under "Other times" on that venue's tab.
