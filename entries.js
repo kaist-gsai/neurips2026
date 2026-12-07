@@ -205,5 +205,17 @@ const ENTRIES = [
    "Internships"
   ],
   "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
+ },
+ {
+  "presenter": "Taewon Kin, Hyosoon Jang",
+  "title": "Atom-level Protein Representation Learning Improves Protein Structure Prediction",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://holymollyhao.github.io/TriProRep/"
+  ],
+  "job": [
+   "Internships"
+  ],
+  "session": "Tue 8 · 5:00–8:00 PM · Poster Session 2"
  }
 ];
