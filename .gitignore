@@ -1,2 +1,5 @@
 # Form responses (contain emails). Never commit.
 data/
+
+# Python bytecode
+__pycache__/

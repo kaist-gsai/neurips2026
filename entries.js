@@ -156,5 +156,54 @@ const ENTRIES = [
    "Faculty positions"
   ],
   "session": "AgenticLS workshop"
+ },
+ {
+  "presenter": "Hyunjun Jeon, Dongha Lim",
+  "title": "DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2612.03206"
+  ],
+  "job": [
+   "Internships",
+   "Full-time industry roles",
+   "Faculty positions"
+  ],
+  "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
+ },
+ {
+  "presenter": "Sanghyun Lee",
+  "title": "Looped Diffusion Language Models",
+  "location": "Sydney, Australia (main venue)",
+  "links": [],
+  "job": [
+   "Internships"
+  ],
+  "session": "Thu 10 · 10:00 AM–1:00 PM · Poster Session 5"
+ },
+ {
+  "presenter": "Namgyu Ho, Sangmin Hwang",
+  "title": "LLM-as-a-Tutor: Policy-Aware Prompt Adaptation for Non-Verifiable RL",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://arxiv.org/abs/2607.04412"
+  ],
+  "job": [
+   "Internships",
+   "PhD positions"
+  ],
+  "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
+ },
+ {
+  "presenter": "Byungwoo Jeon",
+  "title": "Latent Reasoning in Continuous Space for Unified Multimodal Models",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://rootyjeon.github.io/larc-umm/"
+  ],
+  "job": [
+   "Internships"
+  ],
+  "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
  }
 ];
