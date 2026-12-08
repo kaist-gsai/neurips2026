@@ -60,6 +60,7 @@ const ENTRIES = [
    "https://arxiv.org/abs/2606.31682"
   ],
   "job": [],
+  "award": "Best Paper Runner-Up · Evaluations & Datasets Track",
   "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
  },
  {
@@ -71,6 +72,7 @@ const ENTRIES = [
    "https://arxiv.org/abs/2606.31682"
   ],
   "job": [],
+  "award": "Best Paper Runner-Up · Evaluations & Datasets Track",
   "session": "Tue 8 · 3:30–5:00 PM · Oral presentations"
  },
  {
@@ -213,6 +215,60 @@ const ENTRIES = [
   "links": [
    "https://holymollyhao.github.io/TriProRep/"
   ],
+  "job": [
+   "Internships"
+  ],
+  "session": "Tue 8 · 5:00–8:00 PM · Poster Session 2"
+ },
+ {
+  "presenter": "Yumin Choi",
+  "title": "PREPING: Zero-Task Agent Memory Construction via Self-Practice",
+  "location": "Sydney, Australia (main venue)",
+  "links": [],
+  "job": [],
+  "session": "Wed 9 · 5:00–8:00 PM · Poster Session 4"
+ },
+ {
+  "presenter": "Kunwoong Kim",
+  "title": "Deep Barycentric Regression for Optimal Transport Map Estimation and Its Statistical Optimality",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://linkedin.com/in/kunwoong-kim"
+  ],
+  "job": [
+   "Full-time industry roles",
+   "Postdoc positions",
+   "Faculty positions"
+  ],
+  "session": "Wed 9 · 10:00 AM–1:00 PM · Poster Session 3"
+ },
+ {
+  "presenter": "Woomin Song",
+  "title": "ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://woominsong.github.io/excomm/",
+   "https://www.linkedin.com/in/woomin-song-369909277"
+  ],
+  "job": [],
+  "session": "Tue 8 · 10:00 AM–1:00 PM · Poster Session 1"
+ },
+ {
+  "presenter": "Woomin Song",
+  "title": "ExComm: Exploration-Stage Communication for Error-Resilient Agentic Test-Time Scaling",
+  "location": "Sydney, Australia (main venue)",
+  "links": [
+   "https://woominsong.github.io/excomm/",
+   "https://www.linkedin.com/in/woomin-song-369909277"
+  ],
+  "job": [],
+  "session": "Thu 10 · 3:30–5:00 PM · Oral presentations"
+ },
+ {
+  "presenter": "Yeseul Cho",
+  "title": "Label-Efficient Dataset Pruning via Semi-Supervised Pseudo-Labeling",
+  "location": "Sydney, Australia (main venue)",
+  "links": [],
   "job": [
    "Internships"
   ],

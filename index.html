@@ -30,6 +30,8 @@
   --oral: #A84F06;
   --oral-soft: #FCEBDC;
   --job: #0F6B4F;
+  --award: #7A5A00;
+  --award-soft: #FBF1D0;
   --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -37,7 +39,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0A1120; --surface: #111A2C; --ink: #E5EBF6; --muted: #95A2BA; --line: #233150;
-    --accent: #84AEF2; --accent-soft: #1A2A4A; --oral: #F2A65E; --oral-soft: #3A2614; --job: #6FD3AE; color-scheme: dark;
+    --accent: #84AEF2; --accent-soft: #1A2A4A; --oral: #F2A65E; --oral-soft: #3A2614; --job: #6FD3AE;
+    --award: #F0C850; --award-soft: #2E2610; color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
@@ -109,6 +112,10 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter
 .links a { text-decoration: none; }
 .links a:hover { text-decoration: underline; }
 .links a::after { content: " ↗"; font-size: 10px; }
+/* Award-winning papers: gold card and badge. */
+.slot li.awarded { background: var(--award-soft); border-left: 3px solid var(--award); border-radius: 6px; padding: 10px 12px; margin-left: -12px; }
+.award { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--award); }
+.award svg { width: 13px; height: 13px; flex: none; margin-top: 1px; fill: currentColor; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
 
 footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
@@ -213,7 +220,8 @@ ENTRIES.forEach(e => {
 function entryHTML(e) {
   const title = e.href ? `<a href="${esc(e.href)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title);
   const links = e.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
-  return `<li><div class="title">${title}</div><div class="who">${esc(e.presenter)}</div>${e.job && e.job.length ? `<div class="open-to"><b>Open to</b>${e.job.map(esc).join(" · ")}</div>` : ""}${links ? `<div class="links">${links}</div>` : ""}</li>`;
+  const award = e.award ? `<div class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>${esc(e.award)}</div>` : "";
+  return `<li${e.award ? ' class="awarded"' : ""}>${award}<div class="title">${title}</div><div class="who">${esc(e.presenter)}</div>${e.job && e.job.length ? `<div class="open-to"><b>Open to</b>${e.job.map(esc).join(" · ")}</div>` : ""}${links ? `<div class="links">${links}</div>` : ""}</li>`;
 }
 
 function venueHTML(v, list) {

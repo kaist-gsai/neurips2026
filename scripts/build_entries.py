@@ -27,6 +27,18 @@ def extract_links(text):
     return list(dict.fromkeys(out))
 
 
+# Awards to highlight on the page, keyed by the start of the paper title (any case). These come
+# from outside the form, so they live here and survive every rebuild.
+AWARDS = {
+    "HABIT: Human-Aware Behavior and Interaction Training Dataset":
+        "Best Paper Runner-Up · Evaluations & Datasets Track",
+}
+
+
+def award_for(title):
+    return next((a for t, a in AWARDS.items() if title.lower().startswith(t.lower())), "")
+
+
 # ---------- Text clean-up, so entries look consistent whatever people typed ----------
 
 # Words kept lowercase inside a title (articles, conjunctions, prepositions).
@@ -141,6 +153,8 @@ def main(path):
             "links": extract_links(col(row, "Links")),
             "job": [j.strip() for j in re.split(r"[;,]", col(row, "Are any presenters looking")) if j.strip()],
         }
+        if award_for(title):
+            base["award"] = award_for(title)
         # One entry per session, so a paper with an oral and a poster shows in both slots.
         for session in split_sessions(col(row, "Your session")):
             # A later response for the same paper and session replaces the earlier one.
